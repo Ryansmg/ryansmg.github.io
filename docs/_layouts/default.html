@@ -4,6 +4,15 @@
   <body>
     <main class="page-content">
       <div class="wrapper">
+        <label class="theme-picker" hidden>
+          테마
+          <select id="theme-picker">
+            <option value="system">시스템 설정</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+        <script>{% include theme-picker.js %}</script>
         {{ content }}
       </div>
     </main>
