@@ -3,12 +3,12 @@ lang: ko
 timezone: Asia/Seoul
 theme: minima
 
-header_pages:
-  - index.md
+permalink: /:title
 
 plugins:
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
+  - jekyll-redirect-from
 
 titles_from_headings:
   strip_title: true
@@ -25,3 +25,8 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: "posts/**/*.md"
+      type: pages
+    values:
+      permalink: /:basename
