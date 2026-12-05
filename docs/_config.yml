@@ -1,0 +1,27 @@
+title: Minguu 개발 노트
+lang: ko
+timezone: Asia/Seoul
+theme: minima
+
+header_pages:
+  - index.md
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+
+titles_from_headings:
+  strip_title: true
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
