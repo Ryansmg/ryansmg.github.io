@@ -2,17 +2,12 @@
 <html lang="{{ page.lang | default: site.lang | default: 'ko' | escape }}">
   {%- include head.html -%}
   <body>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="다크 모드로 전환" hidden>
+      <span class="theme-moon" aria-hidden="true">{% include icons/dark_mode.svg %}</span>
+      <span class="theme-sun" aria-hidden="true">{% include icons/light_mode.svg %}</span>
+    </button>
     <main class="page-content">
       <div class="wrapper">
-        <label class="theme-picker" hidden>
-          테마
-          <select id="theme-picker">
-            <option value="system">시스템 설정</option>
-            <option value="light">라이트</option>
-            <option value="dark">다크</option>
-          </select>
-        </label>
-        <script>{% include theme-picker.js %}</script>
         {{ content }}
       </div>
     </main>

@@ -14,22 +14,60 @@
   }
 }
 
-.theme-picker:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
+:root {
+  color-scheme: light;
+  --page-bg: #fdfdfd;
+  --page-text: #17191c;
+  --toggle-ink: #414752;
+  --toggle-bg: #ffffff;
+  --toggle-border: #d7dbe1;
+  --toggle-hover: #edf0f4;
+  --toggle-focus: #2868b3;
+}
 
-  select {
-    min-height: 2rem;
-    padding: 0.15rem 0.4rem;
-    font: inherit;
-    color: inherit;
-    border: 1px solid $grey-color;
-    border-radius: 4px;
+html, body, .page-content {
+  color: var(--page-text);
+  background-color: var(--page-bg);
+}
+
+.theme-toggle:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--toggle-border);
+  border-radius: 50%;
+  color: var(--toggle-ink);
+  background: var(--toggle-bg);
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:hover { background: var(--toggle-hover); }
+  &:focus-visible { outline: 2px solid var(--toggle-focus); outline-offset: 3px; }
+
+  svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
   }
+}
+
+.theme-sun, :root[data-theme="dark"] .theme-moon { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+
+@media screen and (max-width: 940px) {
+  .theme-toggle:not([hidden]) {
+    top: 12px;
+    right: 15px;
+  }
+
+  .theme-toggle:not([hidden]) + .page-content { padding-top: 72px; }
 }
 
 @mixin dark-theme {
@@ -40,10 +78,13 @@
 
   color-scheme: dark;
 
-  body {
-    color: $text;
-    background-color: #171a1f;
-  }
+  --page-bg: #171a1f;
+  --page-text: #e4e7eb;
+  --toggle-ink: #e1e6ee;
+  --toggle-bg: #242930;
+  --toggle-border: #474e59;
+  --toggle-hover: #313844;
+  --toggle-focus: #91c4ff;
 
   a { color: #91c4ff; }
   a:visited { color: #c4b3f3; }
@@ -79,10 +120,10 @@
 }
 
 @media screen {
-  :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { @include dark-theme; }
 }
 
 @media print {
-  .theme-picker:not([hidden]) { display: none; }
+  .theme-toggle:not([hidden]) { display: none; }
+  .theme-toggle + .page-content { padding-top: 0; }
 }
