@@ -1,0 +1,15 @@
+---
+---
+
+@import "minima";
+
+.post {
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: bold;
+  }
+
+  h1, h2 {
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid $grey-color-light;
+  }
+}
