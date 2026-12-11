@@ -8,6 +8,7 @@ permalink: /:title
 plugins:
   - jekyll-optional-front-matter
   - jekyll-titles-from-headings
+  - jekyll-redirect-from
 
 titles_from_headings:
   strip_title: true
