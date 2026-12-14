@@ -5,7 +5,7 @@
 {% capture links %}
   {% for entry in entries %}
     {% assign extension = entry.path | split: "." | last | downcase %}
-    {% if entry.url != page.url and extension == "md" %}
+    {% if entry.url != page.url and extension == "md" and entry.unlisted != true %}
       <li><a href="{{ entry.url | relative_url | escape }}">{{ entry.title | default: entry.name | escape }}</a></li>
     {% endif %}
   {% endfor %}
