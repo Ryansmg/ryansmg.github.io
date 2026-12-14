@@ -1,5 +1,6 @@
 ---
 redirect_from: /farewell
+unlisted: true
 ---
 
 # 나는코더다 2026 송년대회 안내
